@@ -4,7 +4,7 @@ Material práctico acompañante de la guía publicada en DoicelaDev:
 
 * **Artículo completo:** [Firewall en Linux: De Netfilter y UFW a la Seguridad Perimetral de Servidores](https://doiceladev.jorgedoicela.com/infrastructure/firewall-linux-ufw-netfilter-seguridad-servidores)
 * **Categoría:** Seguridad & Bastionado (`hardening`)
-* **Entorno probado:** Debian 12/13 (Bookworm/Trixie) y Ubuntu 24.04 LTS
+* **Entorno probado:** Debian 12/13 (Bookworm/Trixie) y Ubuntu 24.04 LTS ([cómo preparar la VM de prácticas](../../shared/labs/vm-debian-ubuntu.md))
 * **Etiquetas:** `firewall`, `linux`, `ufw`, `netfilter`, `security`, `hardening`, `sysadmin`, `debian`, `ubuntu`, `docker`, `fail2ban`, `nmap`, `ipv6`
 
 ---

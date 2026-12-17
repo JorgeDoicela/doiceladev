@@ -36,6 +36,10 @@ Cada módulo del repositorio corresponde 1:1 con una sección de la plataforma w
 
 Todos los scripts y configuraciones de hardening están pensados para ejecutarse **a mano paso a paso** en máquinas virtuales limpias (Debian 12/13 o Ubuntu 24.04 LTS) con snapshots previos antes de aplicarlos en servidores en producción.
 
+* **Recursos transversales:** [`shared/`](shared/README.md) (entornos de laboratorio, guías base y scripts comunes).
+* **Preparar tu VM de prácticas:** [`shared/labs/vm-debian-ubuntu.md`](shared/labs/vm-debian-ubuntu.md).
+* **Reportar errores o aportar mejoras:** [`CONTRIBUTING.md`](CONTRIBUTING.md).
+
 ---
 
 ## Licencia
