@@ -35,3 +35,9 @@ Cada módulo del repositorio corresponde 1:1 con una sección de la plataforma w
 ## Recomendación de Uso en Laboratorios
 
 Todos los scripts y configuraciones de hardening están pensados para ejecutarse **a mano paso a paso** en máquinas virtuales limpias (Debian 12/13 o Ubuntu 24.04 LTS) con snapshots previos antes de aplicarlos en servidores en producción.
+
+---
+
+## Licencia
+
+Este repositorio se distribuye bajo la licencia [MIT](LICENSE). Puedes usar, copiar, modificar y compartir libremente los scripts y configuraciones manteniendo la atribución original.
