@@ -1,0 +1,24 @@
+# /etc/fail2ban/jail.local
+# Configuracion de Fail2Ban moderna para Debian 12/13 y Ubuntu 24.04 LTS
+# Requiere paquetes: fail2ban, nftables, python3-systemd
+
+[DEFAULT]
+# Backend de firewall nativo moderno (sin depender de iptables legacy)
+banaction = nftables
+banaction_allports = nftables[type=allports]
+
+# Lectura directa desde systemd-journald (no requiere logpath en disco)
+backend = systemd
+
+# Ventana de deteccion y penalizacion exponencial contra bots persistentes
+bantime = 1h
+bantime.increment = true
+bantime.factor = 2
+bantime.maxtime = 1w
+findtime = 10m
+maxretry = 5
+
+[sshd]
+enabled = true
+port = ssh
+mode = normal

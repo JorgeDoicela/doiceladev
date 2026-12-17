@@ -1,0 +1,11 @@
+# Fragmento para /etc/ufw/before.rules
+# Insertar dentro de la tabla *filter (antes de la linea COMMIT) y ejecutar: sudo ufw reload
+
+# Descartar paquetes con estado INVALID antes de saturar Conntrack
+-A ufw-before-input -m conntrack --ctstate INVALID -j DROP
+
+# Descartar paquetes TCP sin flags (Nmap NULL Scan)
+-A ufw-before-input -p tcp --tcp-flags ALL NONE -j DROP
+
+# Descartar paquetes TCP con todas las flags activas (Nmap Xmas Scan)
+-A ufw-before-input -p tcp --tcp-flags ALL ALL -j DROP

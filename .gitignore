@@ -1,0 +1,25 @@
+# Sistema Operativo y Editores
+.DS_Store
+Thumbs.db
+*~
+*.swp
+*.swo
+.idea/
+.vscode/
+*.code-workspace
+
+# Secretos y Variables de Entorno
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+*.pfx
+*.p12
+
+# Temporales y Logs
+*.log
+*.tmp
+*.bak
