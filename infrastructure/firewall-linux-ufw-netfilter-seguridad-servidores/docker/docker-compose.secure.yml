@@ -1,0 +1,17 @@
+# Ejemplo SEGURO (Enfoque 1): enlazar puertos internos estrictamente a loopback (127.0.0.1)
+# Uso en laboratorio:
+#   docker compose -f docker/docker-compose.secure.yml up -d
+#   sudo ss -tlnp | grep 5432
+# Resultado esperado: 127.0.0.1:5432 (no accesible desde Internet ni desde otra maquina de la LAN)
+
+services:
+  postgres_secure:
+    image: postgres:18-alpine
+    container_name: lab_postgres_secure
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5432:5432"
+    environment:
+      POSTGRES_DB: lab_db
+      POSTGRES_USER: lab_user
+      POSTGRES_PASSWORD: lab_only_change_me

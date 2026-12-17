@@ -1,0 +1,16 @@
+# SOLO PARA DEMOSTRACION EN LABORATORIO (NO USAR EN PRODUCCION)
+# Demuestra el bypass de Docker sobre UFW cuando se publica un puerto en 0.0.0.0.
+# Incluso con `ufw default deny incoming` activo, este contenedor responde desde el exterior en :8080
+# salvo que se enlace a 127.0.0.1 o se filtre en la cadena Netfilter DOCKER-USER.
+#
+# Uso en laboratorio:
+#   docker compose -f docker/docker-compose.insecure-demo.yml up -d
+#   # Desde otra maquina: curl -I http://<IP_VM>:8080
+#   # Limpiar al terminar: docker compose -f docker/docker-compose.insecure-demo.yml down
+
+services:
+  web_bypass_demo:
+    image: nginx:alpine
+    container_name: lab_ufw_bypass_demo
+    ports:
+      - "8080:80"
