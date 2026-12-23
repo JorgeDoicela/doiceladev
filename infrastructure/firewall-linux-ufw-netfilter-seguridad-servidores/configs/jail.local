@@ -1,8 +1,13 @@
 # /etc/fail2ban/jail.local
 # Configuracion de Fail2Ban moderna para Debian 12/13 y Ubuntu 24.04 LTS
 # Requiere paquetes: fail2ban, nftables, python3-systemd
+# Fail2Ban crea su propia tabla `inet f2b-table` (cubre IPv4 e IPv6 simultaneamente).
 
 [DEFAULT]
+# IPs excluidas de baneo (nunca te auto-banees desde loopback o tu red de gestion)
+# Ejemplo con IP fija de administracion: ignoreip = 127.0.0.1/8 ::1 192.168.1.10
+ignoreip = 127.0.0.1/8 ::1
+
 # Backend de firewall nativo moderno (sin depender de iptables legacy)
 banaction = nftables
 banaction_allports = nftables[type=allports]
@@ -10,15 +15,17 @@ banaction_allports = nftables[type=allports]
 # Lectura directa desde systemd-journald (no requiere logpath en disco)
 backend = systemd
 
-# Ventana de deteccion y penalizacion exponencial contra bots persistentes
+# Ventana de deteccion y penalizacion exponencial con jitter contra bots persistentes
 bantime = 1h
 bantime.increment = true
 bantime.factor = 2
+bantime.rndtime = 15m
 bantime.maxtime = 1w
 findtime = 10m
 maxretry = 5
 
 [sshd]
 enabled = true
+# Si cambias el puerto de sshd en /etc/ssh/sshd_config (ej. 2222), actualizalo aqui
 port = ssh
 mode = normal

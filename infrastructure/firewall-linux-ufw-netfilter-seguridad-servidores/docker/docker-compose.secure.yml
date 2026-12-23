@@ -3,6 +3,9 @@
 #   docker compose -f docker/docker-compose.secure.yml up -d
 #   sudo ss -tlnp | grep 5432
 # Resultado esperado: 127.0.0.1:5432 (no accesible desde Internet ni desde otra maquina de la LAN)
+#
+# Nota de produccion: inyecta POSTGRES_PASSWORD desde un gestor de secretos o archivo .env
+# fuera de control de versiones (nunca uses valores por defecto en produccion).
 
 services:
   postgres_secure:
@@ -14,4 +17,4 @@ services:
     environment:
       POSTGRES_DB: lab_db
       POSTGRES_USER: lab_user
-      POSTGRES_PASSWORD: lab_only_change_me
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-lab_only_change_me}

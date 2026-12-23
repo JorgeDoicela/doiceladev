@@ -1,7 +1,9 @@
 # SOLO PARA DEMOSTRACION EN LABORATORIO (NO USAR EN PRODUCCION)
 # Demuestra el bypass de Docker sobre UFW cuando se publica un puerto en 0.0.0.0.
-# Incluso con `ufw default deny incoming` activo, este contenedor responde desde el exterior en :8080
-# salvo que se enlace a 127.0.0.1 o se filtre en la cadena Netfilter DOCKER-USER.
+# Al publicar "8080:80", Docker aplica DNAT en nat/PREROUTING y envia el trafico por
+# la cadena FORWARD, saltandose la cadena INPUT donde vive `ufw default deny incoming`.
+# Incluso con UFW activo, este contenedor responde desde el exterior en :8080 salvo que
+# se enlace a 127.0.0.1 o se filtre en DOCKER-USER con `--ctorigdstport 8080`.
 #
 # Uso en laboratorio:
 #   docker compose -f docker/docker-compose.insecure-demo.yml up -d

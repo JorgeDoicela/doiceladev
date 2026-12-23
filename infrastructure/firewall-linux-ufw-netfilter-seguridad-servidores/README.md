@@ -17,7 +17,8 @@ firewall-linux-ufw-netfilter-seguridad-servidores/
 ├── configs/
 │   ├── 99-hardening.conf                # Perfil sysctl de red y kernel (/etc/sysctl.d/99-hardening.conf)
 │   ├── jail.local                       # Fail2Ban moderno con nftables y systemd (/etc/fail2ban/jail.local)
-│   ├── ufw-before-rules.snippet         # Reglas anti-scan para /etc/ufw/before.rules
+│   ├── ufw-before-rules.snippet         # Reglas anti-scan IPv4 para /etc/ufw/before.rules
+│   ├── ufw-before6-rules.snippet        # Reglas anti-scan IPv6 para /etc/ufw/before6.rules
 │   └── app-profile.example              # Perfil personalizado de ejemplo para /etc/ufw/applications.d/
 ├── docker/
 │   ├── docker-compose.insecure-demo.yml # Demo controlada del bypass de Docker sobre UFW (:8080)
@@ -25,7 +26,7 @@ firewall-linux-ufw-netfilter-seguridad-servidores/
 └── scripts/
     ├── diagnose.sh                      # Diagnóstico inicial ("antes") — solo lectura
     ├── verify.sh                        # Checklist automatizado ("después") — solo lectura
-    └── audit-nmap.sh                    # Auditoría externa con Nmap (ejecutar desde otra máquina)
+    └── audit-nmap.sh                    # Auditoría externa con Nmap (IPv4/IPv6 + modo --anti-scan)
 ```
 
 ---
@@ -35,7 +36,6 @@ firewall-linux-ufw-netfilter-seguridad-servidores/
 ### 1. Diagnóstico inicial ("Antes")
 
 ```bash
-chmod +x scripts/diagnose.sh scripts/verify.sh scripts/audit-nmap.sh
 sudo ./scripts/diagnose.sh
 ```
 
@@ -61,11 +61,11 @@ Verifica que `/etc/default/ufw` contenga `IPV6=yes`:
 grep -E '^IPV6=' /etc/default/ufw
 ```
 
-Activa un temporizador de rescate con `systemd` (se ejecuta incluso si se corta la sesión SSH), aplica políticas `Default Deny` y autoriza SSH **antes** de encender UFW:
+Activa un temporizador de rescate con `systemd` (corre bajo PID 1, así que se ejecuta incluso si se corta la sesión SSH), aplica políticas `Default Deny` y autoriza SSH **antes** de encender UFW:
 
 ```bash
 # Salvaguarda: desactiva UFW en 5 minutos si pierdes el acceso
-sudo systemd-run --unit=ufw-safety-rollback --on-active=5m /usr/sbin/ufw disable
+sudo systemd-run --unit=ufw-safety-rollback --on-active=5m "$(command -v ufw)" disable
 
 sudo ufw default deny incoming
 sudo ufw default allow outgoing
@@ -75,10 +75,11 @@ sudo ufw logging low
 sudo ufw enable
 ```
 
-Abre una **segunda terminal** y confirma que puedes iniciar una nueva sesión SSH. Solo entonces cancela el temporizador:
+Abre una **segunda terminal** y confirma que puedes iniciar una nueva sesión SSH. Solo entonces cancela el temporizador y verifica que ya no quede programado:
 
 ```bash
 sudo systemctl stop ufw-safety-rollback.timer
+systemctl list-timers 'ufw-safety-rollback*'
 ```
 
 ### 4. Reglas granulares por entorno y perfiles `ufw app`
@@ -92,8 +93,12 @@ sudo ufw allow 443/tcp comment 'HTTPS'
 
 **Servidor en red local (On-Premises / Home Lab):**
 
+Si deseas restringir SSH únicamente a tu subred local, añade la regla acotada y **elimina** la regla genérica `22/tcp` abierta a `Anywhere` del Paso 3 (de lo contrario SSH seguirá expuesto globalmente):
+
 ```bash
-sudo ufw allow from 192.168.1.0/24 to any port 22 proto tcp comment 'SSH LAN local'
+sudo ufw limit from 192.168.1.0/24 to any port 22 proto tcp comment 'SSH LAN local'
+# Verifica el acceso desde tu LAN en una segunda terminal y luego elimina la regla global:
+sudo ufw delete limit 22/tcp
 ```
 
 **Rangos de puertos (ejemplo WebRTC UDP):**
@@ -115,6 +120,8 @@ sudo ufw app info CustomBackend
 
 **Demostración del problema (solo en VM de laboratorio):**
 
+Al publicar `"8080:80"`, Docker aplica `DNAT` en `nat/PREROUTING` y enruta el paquete por `FORWARD`, saltándose la cadena `INPUT` donde vive `ufw default deny incoming`:
+
 ```bash
 docker compose -f docker/docker-compose.insecure-demo.yml up -d
 # Desde otra maquina: el puerto 8080 responde aunque UFW tenga Default Deny
@@ -132,21 +139,34 @@ docker compose -f docker/docker-compose.secure.yml down
 
 **Mitigación 2 (control en Netfilter): cadena `DOCKER-USER`:**
 
+> **Importante:** `DOCKER-USER` se evalúa en `filter/FORWARD` **después** del `DNAT` de Docker, por lo que `--dport` ya no es `8080` sino el puerto interno del contenedor (`80`). Para filtrar por el puerto publicado del host usa `-m conntrack --ctorigdstport 8080`.
+
 ```bash
-# Ejemplo: bloquear acceso externo al puerto 8080 en eth0 salvo la subred LAN
-sudo iptables -I DOCKER-USER -i eth0 ! -s 192.168.1.0/24 -p tcp --dport 8080 -j DROP
+# Detectar automaticamente la interfaz principal saliente (ej. ens18, enp0s3, eth0)
+IFACE="$(ip route get 1.1.1.1 | awk '{for (i=1; i<=NF; i++) if ($i=="dev") {print $(i+1); exit}}')"
+
+# Bloquear acceso externo al puerto publicado 8080 salvo la subred LAN
+sudo iptables -I DOCKER-USER -i "${IFACE}" ! -s 192.168.1.0/24 -p tcp -m conntrack --ctorigdstport 8080 -j DROP
 ```
 
-### 6. Filtrado anti-scan en `/etc/ufw/before.rules`
+Ten en cuenta que una regla insertada directamente con `iptables` es volátil (se pierde al reiniciar el servidor o el servicio `docker`). Para persistencia en producción, intégrala en `/etc/ufw/after.rules` o mediante `netfilter-persistent`.
 
-Inserta las reglas de [`configs/ufw-before-rules.snippet`](configs/ufw-before-rules.snippet) dentro de la sección `*filter` de `/etc/ufw/before.rules` (antes de `COMMIT`) y recarga UFW:
+### 6. Filtrado anti-scan en `/etc/ufw/before.rules` y `/etc/ufw/before6.rules`
+
+UFW ya incluye por defecto el descarte de paquetes `--ctstate INVALID`. Inserta las reglas anti-scan (NULL, Xmas real `FIN,PSH,URG` y combinaciones TCP inválidas) justo **después** de la regla `INVALID` existente dentro de `*filter` tanto en IPv4 como en IPv6 para mantener paridad Dual-Stack:
+
+* IPv4: [`configs/ufw-before-rules.snippet`](configs/ufw-before-rules.snippet) → `/etc/ufw/before.rules`
+* IPv6: [`configs/ufw-before6-rules.snippet`](configs/ufw-before6-rules.snippet) → `/etc/ufw/before6.rules`
 
 ```bash
 sudo nano /etc/ufw/before.rules
+sudo nano /etc/ufw/before6.rules
 sudo ufw reload
 ```
 
 ### 7. Configurar Fail2Ban sobre `nftables` + `systemd`
+
+Revisa `ignoreip` (y `port` si cambiaste SSH del puerto `22`) en [`configs/jail.local`](configs/jail.local) antes de instalarlo:
 
 ```bash
 sudo install -m 0644 configs/jail.local /etc/fail2ban/jail.local
@@ -156,9 +176,12 @@ sudo fail2ban-client status sshd
 
 ### 8. Endurecimiento de red y kernel (`sysctl`)
 
-Si el servidor utiliza una VPN con ruteo asimétrico (Tailscale o WireGuard), cambia `rp_filter = 1` por `2` en `configs/99-hardening.conf` antes de instalarlo.
+* Si el servidor utiliza una VPN con ruteo asimétrico (Tailscale o WireGuard), cambia `rp_filter = 1` por `2` tanto en `configs/99-hardening.conf` como en `/etc/ufw/sysctl.conf` (UFW recarga su propio `sysctl.conf` al iniciar).
+* Para garantizar que el módulo `nf_conntrack` esté disponible al arranque antes de `systemd-sysctl`, regístralo en `/etc/modules-load.d/nf_conntrack.conf`:
 
 ```bash
+echo 'nf_conntrack' | sudo tee /etc/modules-load.d/nf_conntrack.conf >/dev/null
+sudo modprobe nf_conntrack
 sudo install -m 0644 configs/99-hardening.conf /etc/sysctl.d/99-hardening.conf
 sudo sysctl --system
 ```
@@ -171,17 +194,24 @@ Dentro de la VM:
 sudo ./scripts/verify.sh
 ```
 
-Desde otra máquina de la red (PC principal o VM atacante):
+Desde otra máquina de la red (PC principal o VM atacante) sobre tu propia infraestructura:
 
 ```bash
+# Escaneo SYN Stealth con --reason (detecta IPv4 o IPv6 automaticamente)
 sudo ./scripts/audit-nmap.sh <IP_DE_LA_VM>
+
+# Validacion completa incluyendo pruebas anti-scan NULL (-sN) y Xmas (-sX)
+sudo ./scripts/audit-nmap.sh --anti-scan <IP_DE_LA_VM>
 ```
 
 ### 10. Monitoreo de bloqueos y comandos diarios
 
 ```bash
-# Ver paquetes bloqueados en tiempo real
-sudo journalctl -k -f | grep '[UFW BLOCK]'
+# Ver paquetes bloqueados en tiempo real (usar -F para busqueda literal, no regex)
+sudo journalctl -k -f | grep -F '[UFW BLOCK]'
+
+# Inspeccionar reglas efectivas en nftables (incluye UFW y la tabla inet f2b-table de Fail2Ban)
+sudo nft list tables
 
 # Operacion diaria
 sudo ufw status verbose

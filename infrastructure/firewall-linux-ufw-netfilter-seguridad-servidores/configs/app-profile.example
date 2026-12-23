@@ -1,7 +1,9 @@
 # Ejemplo de perfil personalizado de aplicacion UFW
-# Copiar a: /etc/ufw/applications.d/custom-backend
+# Copiar a:      /etc/ufw/applications.d/custom-backend
 # Registrar con: sudo ufw app update CustomBackend
+# Inspeccionar:  sudo ufw app info CustomBackend
 # Permitir con:  sudo ufw allow 'CustomBackend'
+# Nota: Para multiples puertos/protocolos usa `|` (ej. ports=3000/tcp|3001/tcp)
 
 [CustomBackend]
 title=Backend API Service
