@@ -46,7 +46,7 @@ en/<en-module>/<english-slug>/      es/<es-module>/<portal-slug>/
    * **English:** Title Case (`Step-by-Step Hands-On Lab`, `Security & Hardening`).
    * **Spanish:** Sentence case and `y` instead of `&` (`Práctica paso a paso`, `Seguridad y hardening`).
 3. Keep identical heading hierarchy and fenced code block counts across both READMEs, and link to the web article using the exact `portal_slug`.
-4. Register the new pair under `"publications"` in root `i18n-manifest.json` with unique `id`, `portal_slug`, `en`, and `es` (plus optional `shared_guide`, `title: { en, es }`, and `summary: { en, es }` for the portal's automatic sidebar card).
+4. Register the new pair under `"publications"` in root `i18n-manifest.json` with unique `id`, `portal_slug`, `en`, and `es` (plus optional `shared_guide`, `title`, `summary`, `cta_label`, and `shared_guide_label` in `{ en, es }` for the portal's automatic sidebar card).
 5. Add the new publication row to both `en/<en-module>/README.md` and `es/<es-module>/README.md` (and update module status to `Active` / `Activo` in root `README.md` and `README.es.md` if needed).
 
 ## 5. Validate Before Finishing

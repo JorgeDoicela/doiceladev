@@ -108,6 +108,10 @@ for section in ("docs", "shared_guides"):
         if section == "shared_guides":
             manifest_en_shared.add(en_f)
             manifest_es_shared.add(es_f)
+            sg_title = item.get("title")
+            if sg_title is not None:
+                if not isinstance(sg_title, dict) or not str(sg_title.get("en", "")).strip() or not str(sg_title.get("es", "")).strip():
+                    err(f"Invalid 'title' in shared_guide '{item.get('id', en_f)}': must contain non-empty 'en' and 'es' strings")
         if not os.path.isfile(en_f):
             err(f"Missing {section} English file: {en_f}")
         if not os.path.isfile(es_f):
@@ -206,7 +210,7 @@ for pub in manifest.get("publications", []):
         valid_shared_ids = {g.get("id") for g in manifest.get("shared_guides", [])}
         if shared_guide_id not in valid_shared_ids:
             err(f"Unknown shared_guide '{shared_guide_id}' in publication '{pub['id']}' (i18n-manifest.json)")
-    for localized_field in ("title", "summary"):
+    for localized_field in ("title", "summary", "cta_label", "shared_guide_label"):
         val = pub.get(localized_field)
         if val is not None:
             if not isinstance(val, dict) or not str(val.get("en", "")).strip() or not str(val.get("es", "")).strip():
