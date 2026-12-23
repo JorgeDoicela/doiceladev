@@ -1,4 +1,4 @@
-# Normalizacion automatica de finales de linea para compatibilidad Windows -> Linux
+# Automatic LF line-ending normalization for cross-platform compatibility (Windows -> Linux)
 * text=auto eol=lf
 
 *.sh text eol=lf
@@ -7,3 +7,6 @@
 *.snippet text eol=lf
 *.example text eol=lf
 *.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.json text eol=lf

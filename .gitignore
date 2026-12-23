@@ -1,4 +1,4 @@
-# Sistema Operativo y Editores
+# Operating System & Editors
 .DS_Store
 Thumbs.db
 *~
@@ -8,7 +8,7 @@ Thumbs.db
 .vscode/
 *.code-workspace
 
-# Secretos y Variables de Entorno
+# Secrets & Environment Variables
 .env
 .env.*
 !.env.example
@@ -19,7 +19,7 @@ id_ed25519*
 *.pfx
 *.p12
 
-# Temporales y Logs
+# Temporary Files & Logs
 *.log
 *.tmp
 *.bak

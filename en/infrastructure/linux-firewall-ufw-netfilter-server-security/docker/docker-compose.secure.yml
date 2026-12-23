@@ -1,0 +1,20 @@
+# SECURE EXAMPLE (Mitigation 1): bind internal service ports strictly to loopback (127.0.0.1)
+# Lab usage:
+#   docker compose -f docker/docker-compose.secure.yml up -d
+#   sudo ss -tlnp | grep 5432
+# Expected result: 127.0.0.1:5432 (unreachable from the Internet or other LAN hosts)
+#
+# Production note: inject POSTGRES_PASSWORD from a secrets manager or an untracked .env file
+# (never rely on default fallback values in production).
+
+services:
+  postgres_secure:
+    image: postgres:18-alpine
+    container_name: lab_postgres_secure
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5432:5432"
+    environment:
+      POSTGRES_DB: lab_db
+      POSTGRES_USER: lab_user
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-lab_only_change_me}

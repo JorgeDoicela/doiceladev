@@ -1,0 +1,18 @@
+# IPv4 snippet for /etc/ufw/before.rules
+# Insert inside the *filter table, immediately AFTER the existing rule:
+#   -A ufw-before-input -m conntrack --ctstate INVALID -j DROP
+# (UFW already drops INVALID packets by default in before.rules; do not duplicate it.)
+# Reload with: sudo ufw reload
+
+# Drop TCP packets with no flags set (Nmap NULL Scan: nmap -sN)
+-A ufw-before-input -p tcp --tcp-flags ALL NONE -j DROP
+
+# Drop TCP packets with FIN, PSH, and URG set (real Nmap Xmas Scan: nmap -sX)
+-A ufw-before-input -p tcp --tcp-flags ALL FIN,PSH,URG -j DROP
+
+# Drop TCP packets with all flags set (extended Xmas / malformed)
+-A ufw-before-input -p tcp --tcp-flags ALL ALL -j DROP
+
+# Drop invalid TCP flag combinations (SYN+FIN and SYN+RST)
+-A ufw-before-input -p tcp --tcp-flags SYN,FIN SYN,FIN -j DROP
+-A ufw-before-input -p tcp --tcp-flags SYN,RST SYN,RST -j DROP

@@ -1,0 +1,11 @@
+# Example custom UFW application profile
+# Install to: /etc/ufw/applications.d/custom-backend
+# Register:   sudo ufw app update CustomBackend
+# Inspect:    sudo ufw app info CustomBackend
+# Allow:      sudo ufw allow 'CustomBackend'
+# Note: Separate multiple ports/protocols with `|` (e.g. ports=3000/tcp|3001/tcp)
+
+[CustomBackend]
+title=Backend API Service
+description=Internal API service listening on TCP port 3000
+ports=3000/tcp

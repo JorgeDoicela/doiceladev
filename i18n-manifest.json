@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "docs": [
+    {
+      "id": "root-readme",
+      "en": "en/README.md",
+      "es": "es/README.md"
+    },
+    {
+      "id": "contributing",
+      "en": "en/CONTRIBUTING.md",
+      "es": "es/CONTRIBUTING.md"
+    }
+  ],
+  "modules": [
+    {
+      "id": "infrastructure",
+      "en": "en/infrastructure",
+      "es": "es/infraestructura"
+    },
+    {
+      "id": "cybersecurity",
+      "en": "en/cybersecurity",
+      "es": "es/ciberseguridad"
+    },
+    {
+      "id": "tutorials",
+      "en": "en/tutorials",
+      "es": "es/tutoriales"
+    },
+    {
+      "id": "ai",
+      "en": "en/ai",
+      "es": "es/ia"
+    },
+    {
+      "id": "projects",
+      "en": "en/projects",
+      "es": "es/proyectos"
+    },
+    {
+      "id": "blog",
+      "en": "en/blog",
+      "es": "es/blog"
+    },
+    {
+      "id": "news",
+      "en": "en/news",
+      "es": "es/noticias"
+    },
+    {
+      "id": "forum",
+      "en": "en/forum",
+      "es": "es/foro"
+    },
+    {
+      "id": "shared",
+      "en": "en/shared",
+      "es": "es/compartido"
+    }
+  ],
+  "shared_guides": [
+    {
+      "id": "vm-debian-ubuntu",
+      "en": "en/shared/labs/vm-debian-ubuntu.md",
+      "es": "es/compartido/laboratorios/vm-debian-ubuntu.md"
+    }
+  ],
+  "publications": [
+    {
+      "id": "linux-firewall-ufw-netfilter",
+      "portal_slug": "firewall-linux-ufw-netfilter-seguridad-servidores",
+      "en": "en/infrastructure/linux-firewall-ufw-netfilter-server-security",
+      "es": "es/infraestructura/firewall-linux-ufw-netfilter-seguridad-servidores"
+    }
+  ]
+}

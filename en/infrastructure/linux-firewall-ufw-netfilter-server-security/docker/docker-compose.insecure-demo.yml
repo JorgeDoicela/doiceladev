@@ -1,0 +1,18 @@
+# LAB DEMONSTRATION ONLY (DO NOT USE IN PRODUCTION)
+# Demonstrates how Docker bypasses UFW when publishing a port on 0.0.0.0.
+# Publishing "8080:80" creates a DNAT rule in nat/PREROUTING and routes packets
+# through the FORWARD chain, bypassing the INPUT chain where `ufw default deny incoming` lives.
+# Even with UFW active, this container remains reachable externally on :8080 unless
+# bound to 127.0.0.1 or filtered in DOCKER-USER using `--ctorigdstport 8080`.
+#
+# Lab usage:
+#   docker compose -f docker/docker-compose.insecure-demo.yml up -d
+#   # From another machine: curl -I http://<VM_IP>:8080
+#   # Clean up when done:   docker compose -f docker/docker-compose.insecure-demo.yml down
+
+services:
+  web_bypass_demo:
+    image: nginx:alpine
+    container_name: lab_ufw_bypass_demo
+    ports:
+      - "8080:80"
