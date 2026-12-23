@@ -206,10 +206,11 @@ for pub in manifest.get("publications", []):
         valid_shared_ids = {g.get("id") for g in manifest.get("shared_guides", [])}
         if shared_guide_id not in valid_shared_ids:
             err(f"Unknown shared_guide '{shared_guide_id}' in publication '{pub['id']}' (i18n-manifest.json)")
-    summary = pub.get("summary")
-    if summary is not None:
-        if not isinstance(summary, dict) or not str(summary.get("en", "")).strip() or not str(summary.get("es", "")).strip():
-            err(f"Invalid 'summary' in publication '{pub['id']}': must contain non-empty 'en' and 'es' strings")
+    for localized_field in ("title", "summary"):
+        val = pub.get(localized_field)
+        if val is not None:
+            if not isinstance(val, dict) or not str(val.get("en", "")).strip() or not str(val.get("es", "")).strip():
+                err(f"Invalid '{localized_field}' in publication '{pub['id']}': must contain non-empty 'en' and 'es' strings")
     if os.path.isfile(en_rd) and os.path.isfile(es_rd):
         check_cross_link(en_rd, es_rd)
         check_cross_link(es_rd, en_rd)
