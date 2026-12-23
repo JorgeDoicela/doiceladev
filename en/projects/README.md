@@ -1,4 +1,4 @@
-> **Language / Idioma:** **English** | [Español](../../es/proyectos/README.md)
+> **English** | [Español](../../es/proyectos/README.md)
 
 # Projects (`en/projects/`)
 

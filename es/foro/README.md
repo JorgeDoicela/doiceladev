@@ -1,4 +1,4 @@
-> **Idioma / Language:** [English](../../en/forum/README.md) | **Español**
+> [English](../../en/forum/README.md) | **Español**
 
 # Foro (`es/foro/`)
 

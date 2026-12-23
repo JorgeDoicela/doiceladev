@@ -1,4 +1,4 @@
-> **Idioma / Language:** [English](../../en/cybersecurity/README.md) | **Español**
+> [English](../../en/cybersecurity/README.md) | **Español**
 
 # Ciberseguridad (`es/ciberseguridad/`)
 

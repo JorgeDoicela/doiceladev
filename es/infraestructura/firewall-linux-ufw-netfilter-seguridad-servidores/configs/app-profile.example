@@ -6,6 +6,6 @@
 # Nota: Para multiples puertos/protocolos usa `|` (ej. ports=3000/tcp|3001/tcp)
 
 [CustomBackend]
-title=Backend API Service
+title=Servicio API Backend
 description=Servicio API interno escuchando en el puerto TCP 3000
 ports=3000/tcp

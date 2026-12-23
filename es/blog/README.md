@@ -1,4 +1,4 @@
-> **Idioma / Language:** [English](../../en/blog/README.md) | **Español**
+> [English](../../en/blog/README.md) | **Español**
 
 # Blog (`es/blog/`)
 

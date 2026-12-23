@@ -1,4 +1,4 @@
-> **Language / Idioma:** **English** | [Español](../../es/infraestructura/README.md)
+> **English** | [Español](../../es/infraestructura/README.md)
 
 # Infrastructure & Cloud (`en/infrastructure/`)
 

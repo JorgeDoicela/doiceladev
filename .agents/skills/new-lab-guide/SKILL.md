@@ -41,7 +41,7 @@ en/<en-module>/<english-slug>/      es/<es-module>/<spanish-slug>/
 1. Start `en/.../README.md` with a relative language switcher pointing to `es/.../README.md` and vice versa.
 2. Keep identical heading structure and fenced code block counts across both READMEs.
 3. Register the new pair under `"publications"` in root `i18n-manifest.json`.
-4. Add the new publication row to both `en/<en-module>/README.md` and `es/<es-module>/README.md` (and update module status to `Active` / `Activo` in `en/README.md` and `es/README.md` if needed).
+4. Add the new publication row to both `en/<en-module>/README.md` and `es/<es-module>/README.md` (and update module status to `Active` / `Activo` in root `README.md` and `README.es.md` if needed).
 
 ## 5. Validate Before Finishing
 

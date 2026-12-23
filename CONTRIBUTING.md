@@ -1,8 +1,8 @@
-> **Language / Idioma:** **English** | [Español](../es/CONTRIBUTING.md)
+> **English** | [Español](CONTRIBUTING.es.md)
 
 # Contributing Guide
 
-Thank you for contributing to **DoicelaDev**. This repository uses a **Dual-Tree Mirror architecture (`en/` + `es/`)** registered in [`i18n-manifest.json`](../i18n-manifest.json) so English and Spanish readers each get a pure, native experience while CI enforces 100% technical parity.
+Thank you for contributing to **DoicelaDev**. This repository uses a **Dual-Tree Mirror architecture (`en/` + `es/`)** registered in [`i18n-manifest.json`](i18n-manifest.json) so English and Spanish readers each get a pure, native experience while CI enforces 100% technical parity.
 
 ---
 
@@ -20,7 +20,7 @@ If you find a bug in a script, configuration file, or command, open an Issue inc
 
 1. Fork the repository and create a descriptive branch (`fix/ufw-verify-check`, `docs/lab-vm-notes`).
 2. Follow the **Dual-Tree Mirror (`en/` ↔ `es/`)** standard:
-   * Every publication must exist in both `en/<module>/<en-slug>/` and `es/<modulo>/<es-slug>/` and be registered in [`i18n-manifest.json`](../i18n-manifest.json).
+   * Every publication must exist in both `en/<module>/<en-slug>/` and `es/<modulo>/<es-slug>/` and be registered in [`i18n-manifest.json`](i18n-manifest.json).
    * Keep internal technical folder and filenames identical (`configs/`, `docker/`, `scripts/`, `99-hardening.conf`, `jail.local`, `diagnose.sh`, `verify.sh`, etc.).
    * Write rich, clear comments and CLI messages in pure English inside `en/` and pure Spanish inside `es/`.
    * Technical directives inside `configs/` and `docker/` must stay **100% identical** between `en/` and `es/` (enforced automatically by CI).

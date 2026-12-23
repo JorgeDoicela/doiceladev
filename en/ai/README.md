@@ -1,4 +1,4 @@
-> **Language / Idioma:** **English** | [Español](../../es/ia/README.md)
+> **English** | [Español](../../es/ia/README.md)
 
 # Artificial Intelligence (`en/ai/`)
 

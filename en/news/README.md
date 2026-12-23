@@ -1,4 +1,4 @@
-> **Language / Idioma:** **English** | [Español](../../es/noticias/README.md)
+> **English** | [Español](../../es/noticias/README.md)
 
 # News (`en/news/`)
 

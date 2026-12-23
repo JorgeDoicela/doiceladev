@@ -1,4 +1,4 @@
-> **Idioma / Language:** [English](../../../en/infrastructure/linux-firewall-ufw-netfilter-server-security/README.md) | **Español**
+> [English](../../../en/infrastructure/linux-firewall-ufw-netfilter-server-security/README.md) | **Español**
 
 # Firewall en Linux: De Netfilter y UFW a la Seguridad Perimetral de Servidores
 
@@ -126,7 +126,7 @@ Al publicar `"8080:80"`, Docker aplica `DNAT` en `nat/PREROUTING` y enruta el pa
 
 ```bash
 docker compose -f docker/docker-compose.insecure-demo.yml up -d
-# Desde otra maquina: el puerto 8080 responde aunque UFW tenga Default Deny
+# Desde otra máquina: el puerto 8080 responde aunque UFW tenga Default Deny
 docker compose -f docker/docker-compose.insecure-demo.yml down
 ```
 
@@ -144,7 +144,7 @@ docker compose -f docker/docker-compose.secure.yml down
 > **Importante:** `DOCKER-USER` se evalúa en `filter/FORWARD` **después** del `DNAT` de Docker, por lo que `--dport` ya no es `8080` sino el puerto interno del contenedor (`80`). Para filtrar por el puerto publicado del host usa `-m conntrack --ctorigdstport 8080`.
 
 ```bash
-# Detectar automaticamente la interfaz principal saliente (ej. ens18, enp0s3, eth0)
+# Detectar automáticamente la interfaz principal saliente (ej. ens18, enp0s3, eth0)
 IFACE="$(ip route get 1.1.1.1 | awk '{for (i=1; i<=NF; i++) if ($i=="dev") {print $(i+1); exit}}')"
 
 # Bloquear acceso externo al puerto publicado 8080 salvo la subred LAN
@@ -199,25 +199,25 @@ sudo ./scripts/verify.sh
 Desde otra máquina de la red (PC principal o VM atacante) sobre tu propia infraestructura:
 
 ```bash
-# Escaneo SYN Stealth con --reason (detecta IPv4 o IPv6 automaticamente)
+# Escaneo SYN Stealth con --reason (detecta IPv4 o IPv6 automáticamente)
 sudo ./scripts/audit-nmap.sh <IP_DE_LA_VM>
 
-# Validacion completa incluyendo pruebas anti-scan NULL (-sN) y Xmas (-sX)
+# Validación completa incluyendo pruebas anti-scan NULL (-sN) y Xmas (-sX)
 sudo ./scripts/audit-nmap.sh --anti-scan <IP_DE_LA_VM>
 ```
 
 ### 10. Monitoreo de bloqueos y comandos diarios
 
 ```bash
-# Ver paquetes bloqueados en tiempo real (usar -F para busqueda literal, no regex)
+# Ver paquetes bloqueados en tiempo real (usar -F para búsqueda literal, no regex)
 sudo journalctl -k -f | grep -F '[UFW BLOCK]'
 
 # Inspeccionar reglas efectivas en nftables (incluye UFW y la tabla inet f2b-table de Fail2Ban)
 sudo nft list tables
 
-# Operacion diaria
+# Operación diaria
 sudo ufw status verbose
 sudo ufw status numbered
-# sudo ufw delete <numero>
+# sudo ufw delete <número>
 # sudo ufw reload
 ```

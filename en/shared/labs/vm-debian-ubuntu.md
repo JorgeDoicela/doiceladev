@@ -1,4 +1,4 @@
-> **Language / Idioma:** **English** | [Español](../../../es/compartido/laboratorios/vm-debian-ubuntu.md)
+> **English** | [Español](../../../es/compartido/laboratorios/vm-debian-ubuntu.md)
 
 # Clean VM Preparation (Debian 12/13 & Ubuntu 24.04 LTS)
 

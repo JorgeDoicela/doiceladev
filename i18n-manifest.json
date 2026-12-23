@@ -3,13 +3,13 @@
   "docs": [
     {
       "id": "root-readme",
-      "en": "en/README.md",
-      "es": "es/README.md"
+      "en": "README.md",
+      "es": "README.es.md"
     },
     {
       "id": "contributing",
-      "en": "en/CONTRIBUTING.md",
-      "es": "es/CONTRIBUTING.md"
+      "en": "CONTRIBUTING.md",
+      "es": "CONTRIBUTING.es.md"
     }
   ],
   "modules": [

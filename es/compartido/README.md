@@ -1,4 +1,4 @@
-> **Idioma / Language:** [English](../../en/shared/README.md) | **Español**
+> [English](../../en/shared/README.md) | **Español**
 
 # Recursos Compartidos (`es/compartido/`)
 

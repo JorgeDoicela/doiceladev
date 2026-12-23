@@ -1,4 +1,4 @@
-> **Language / Idioma:** **English** | [Español](../../../es/infraestructura/firewall-linux-ufw-netfilter-seguridad-servidores/README.md)
+> **English** | [Español](../../../es/infraestructura/firewall-linux-ufw-netfilter-seguridad-servidores/README.md)
 
 # Linux Firewalls: From Netfilter and UFW to Server Perimeter Security
 

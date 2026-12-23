@@ -21,7 +21,7 @@ gh api "repos/JorgeDoicela/jorge_doicela/contents/backend/src/doiceladev/corpus/
   --jq .content | base64 -d
 ```
 
-Verify that both `language: "en"` and `language: "es"` entries in `corpus/<module>.json` (and matching drafts under `frontend/web/src/app/(doiceladev)/entities/<module>/drafts/`) reflect the exact same corrected commands, flags, and config snippets.
+Verify that both `language: "en"` and `language: "es"` entries in `corpus/<module>.json` (note: the `cybersecurity` module maps to `corpus/security.json`) and matching drafts under `frontend/web/src/app/(doiceladev)/entities/<module>/drafts/` reflect the exact same corrected commands, flags, and config snippets.
 
 ## 3. Validate
 

@@ -16,6 +16,24 @@ pass() { echo "[OK]   $1"; }
 warn() { echo "[WARN] $1"; }
 fail() { echo "[FAIL] $1" >&2; ERRORS=$((ERRORS + 1)); }
 
+resolve_python() {
+  local candidate
+  for candidate in python3 python "${HOME}/AppData/Local/Python/bin/python3.exe" "${HOME}/AppData/Local/Python/bin/python.exe"; do
+    if command -v "${candidate}" >/dev/null 2>&1 && "${candidate}" -c 'import sys' >/dev/null 2>&1; then
+      echo "${candidate}"
+      return 0
+    fi
+  done
+  return 1
+}
+
+PYTHON_BIN=""
+if PYTHON_BIN="$(resolve_python)"; then
+  :
+else
+  PYTHON_BIN=""
+fi
+
 echo "============================================================"
 echo " DOICELADEV REPOSITORY QUALITY VALIDATOR (EN / ES MIRROR)"
 echo "============================================================"
@@ -26,10 +44,10 @@ echo "============================================================"
 echo ""
 echo "[1/5] Checking i18n-manifest.json, mirror structure, and technical parity..."
 
-if ! command -v python3 >/dev/null 2>&1; then
+if [[ -z "${PYTHON_BIN}" ]]; then
   fail "python3 is required to validate i18n-manifest.json and mirror parity"
 else
-  if ! python3 - <<'PY'
+  if ! "${PYTHON_BIN}" - <<'PY'
 import glob
 import json
 import os
@@ -50,10 +68,36 @@ with open("i18n-manifest.json", encoding="utf-8") as fh:
     manifest = json.load(fh)
 
 def check_cross_link(file_a, file_b):
-    rel_to_b = os.path.relpath(file_b, os.path.dirname(file_a)).replace("\\", "/")
+    rel_to_b = os.path.relpath(file_b, os.path.dirname(file_a) or ".").replace("\\", "/")
     content_a = open(file_a, encoding="utf-8").read()
     if f"({rel_to_b})" not in content_a:
         err(f"Missing language switcher link ({rel_to_b}) in {file_a}")
+
+def check_md_structure_parity(label, en_md, es_md):
+    en_txt = open(en_md, encoding="utf-8").read()
+    es_txt = open(es_md, encoding="utf-8").read()
+    en_h = re.findall(r"^#{1,6}\s+", en_txt, re.M)
+    es_h = re.findall(r"^#{1,6}\s+", es_txt, re.M)
+    if en_h != es_h:
+        err(f"Heading structure mismatch in '{label}': EN={len(en_h)} vs ES={len(es_h)}")
+    en_c = len(re.findall(r"^```", en_txt, re.M))
+    es_c = len(re.findall(r"^```", es_txt, re.M))
+    if en_c != es_c:
+        err(f"Code block count mismatch in '{label}': EN={en_c//2} vs ES={es_c//2}")
+
+def check_unique_ids(section):
+    seen = set()
+    for item in manifest.get(section, []):
+        item_id = item.get("id", "").strip()
+        if not item_id:
+            err(f"Empty or missing 'id' in i18n-manifest.json section '{section}'")
+        elif item_id in seen:
+            err(f"Duplicate id '{item_id}' in i18n-manifest.json section '{section}'")
+        else:
+            seen.add(item_id)
+
+for sec in ("docs", "modules", "shared_guides", "publications"):
+    check_unique_ids(sec)
 
 # 1a. Top-level docs & shared guides
 manifest_en_shared = set()
@@ -71,6 +115,7 @@ for section in ("docs", "shared_guides"):
         if os.path.isfile(en_f) and os.path.isfile(es_f):
             check_cross_link(en_f, es_f)
             check_cross_link(es_f, en_f)
+            check_md_structure_parity(f"{section}:{item.get('id', en_f)}", en_f, es_f)
 
 for base, expected_set in (("en/shared", manifest_en_shared), ("es/compartido", manifest_es_shared)):
     if not os.path.isdir(base):
@@ -150,20 +195,31 @@ for pub in manifest.get("publications", []):
         err(f"File mirror mismatch for '{pub['id']}': only_in_en={only_en}, only_in_es={only_es}")
         continue
 
-    # Cross-links and structural parity on README.md
+    # Cross-links, portal_slug reference, and structural parity on README.md
     en_rd = os.path.join(en_p, "README.md")
     es_rd = os.path.join(es_p, "README.md")
+    portal_slug = pub.get("portal_slug", "").strip()
+    if not portal_slug:
+        err(f"Missing or empty 'portal_slug' for publication '{pub['id']}' in i18n-manifest.json")
     if os.path.isfile(en_rd) and os.path.isfile(es_rd):
         check_cross_link(en_rd, es_rd)
         check_cross_link(es_rd, en_rd)
-        en_h = re.findall(r"^#{1,6}\s+", open(en_rd, encoding="utf-8").read(), re.M)
-        es_h = re.findall(r"^#{1,6}\s+", open(es_rd, encoding="utf-8").read(), re.M)
-        if en_h != es_h:
-            err(f"Heading structure mismatch in '{pub['id']}': EN={len(en_h)} vs ES={len(es_h)}")
-        en_c = len(re.findall(r"^```", open(en_rd, encoding="utf-8").read(), re.M))
-        es_c = len(re.findall(r"^```", open(es_rd, encoding="utf-8").read(), re.M))
-        if en_c != es_c:
-            err(f"Code block count mismatch in '{pub['id']}': EN={en_c//2} vs ES={es_c//2}")
+        check_md_structure_parity(pub["id"], en_rd, es_rd)
+        if portal_slug:
+            if portal_slug not in open(en_rd, encoding="utf-8").read():
+                err(f"portal_slug '{portal_slug}' not referenced in {en_rd}")
+            if portal_slug not in open(es_rd, encoding="utf-8").read():
+                err(f"portal_slug '{portal_slug}' not referenced in {es_rd}")
+
+    # Exact check_sysctl (key, expected) parity between EN and ES verify.sh
+    en_ver = os.path.join(en_p, "scripts", "verify.sh")
+    es_ver = os.path.join(es_p, "scripts", "verify.sh")
+    if os.path.isfile(en_ver) and os.path.isfile(es_ver):
+        sysctl_pat = re.compile(r'check_sysctl\s+"([^"]+)"\s+"([^"]+)"')
+        en_checks = sysctl_pat.findall(open(en_ver, encoding="utf-8").read())
+        es_checks = sysctl_pat.findall(open(es_ver, encoding="utf-8").read())
+        if en_checks != es_checks:
+            err(f"verify.sh check_sysctl parity mismatch in '{pub['id']}': EN vs ES keys/values differ")
 
     # Byte-exact technical directive parity in configs/ and docker/ (ignoring comments)
     for rel in en_files:
@@ -288,8 +344,8 @@ while IFS= read -r -d '' key_file; do
   fi
 done < <(find . -path './.git' -prune -o -type f -print0 | sort -z)
 
-if command -v python3 >/dev/null 2>&1; then
-  if ! python3 - <<'PY'
+if [[ -n "${PYTHON_BIN}" ]]; then
+  if ! "${PYTHON_BIN}" - <<'PY'
 import glob, os, re, sys
 
 broken = []

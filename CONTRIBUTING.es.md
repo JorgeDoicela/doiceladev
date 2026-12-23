@@ -1,8 +1,8 @@
-> **Idioma / Language:** [English](../en/CONTRIBUTING.md) | **Español**
+> [English](CONTRIBUTING.md) | **Español**
 
 # Guía de Contribuciones
 
-Gracias por contribuir a **DoicelaDev**. Este repositorio utiliza una **arquitectura espejo bilingüe (`en/` + `es/`)** registrada en [`i18n-manifest.json`](../i18n-manifest.json) para que el público de habla inglesa y el hispanohablante tengan una experiencia 100% nativa, mientras CI garantiza paridad técnica exacta.
+Gracias por contribuir a **DoicelaDev**. Este repositorio utiliza una **arquitectura espejo bilingüe (`en/` + `es/`)** registrada en [`i18n-manifest.json`](i18n-manifest.json) para que el público de habla inglesa y el hispanohablante tengan una experiencia 100% nativa, mientras CI garantiza paridad técnica exacta.
 
 ---
 
@@ -20,7 +20,7 @@ Si encuentras un fallo en un script, archivo de configuración o comando, abre u
 
 1. Haz un fork del repositorio y crea una rama descriptiva (`fix/ufw-verify-check`, `docs/lab-vm-notes`).
 2. Respeta la arquitectura **espejo bilingüe (`en/` ↔ `es/`)**:
-   * Toda publicación debe existir en ambos árboles (`en/<module>/<en-slug>/` y `es/<modulo>/<es-slug>/`) y registrarse en [`i18n-manifest.json`](../i18n-manifest.json).
+   * Toda publicación debe existir en ambos árboles (`en/<module>/<en-slug>/` y `es/<modulo>/<es-slug>/`) y registrarse en [`i18n-manifest.json`](i18n-manifest.json).
    * Mantén idénticos los nombres técnicos internos (`configs/`, `docker/`, `scripts/`, `99-hardening.conf`, `jail.local`, `diagnose.sh`, `verify.sh`, etc.).
    * Escribe comentarios y mensajes CLI claros en inglés puro dentro de `en/` y en español puro dentro de `es/`.
    * Las directivas técnicas reales en `configs/` y `docker/` deben mantenerse **100% idénticas** entre `en/` y `es/` (validado automáticamente en CI).

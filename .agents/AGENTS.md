@@ -12,9 +12,10 @@ This file is the authoritative engineering manual for AI agents working in `Jorg
 ## 2. Mandatory Architecture: Dual-Tree Bilingual Mirror (`en/` + `es/` + `i18n-manifest.json`)
 
 1. **Pure Language Separation:**
+   * Root `README.md` and `CONTRIBUTING.md` are **100% pure English**; root `README.es.md` and `CONTRIBUTING.es.md` are their **100% pure Spanish** mirrors.
    * `en/` contains **100% pure English** content (localized module/publication slugs, `README.md`, rich config comments, Docker comments, and script CLI output).
    * `es/` contains **100% pure Spanish** content (localized module/publication slugs, `README.md`, rich config comments, Docker comments, and script CLI output).
-   * Never mix `[EN]/[ES]` comments inside the same file.
+   * Never mix `[EN]/[ES]` comments or bilingual prose inside the same file.
 2. **Manifest Registration (`i18n-manifest.json`):**
    * Every module, shared guide, and publication pair (`en` ↔ `es`) MUST be registered in root [`i18n-manifest.json`](../i18n-manifest.json).
    * Every paired Markdown file must start with a language switcher link pointing to its exact mirror peer.

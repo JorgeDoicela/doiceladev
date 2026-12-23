@@ -1,4 +1,4 @@
-> **Idioma / Language:** [English](../../../en/shared/labs/vm-debian-ubuntu.md) | **Español**
+> [English](../../../en/shared/labs/vm-debian-ubuntu.md) | **Español**
 
 # Preparación de VM Limpia (Debian 12/13 y Ubuntu 24.04 LTS)
 
