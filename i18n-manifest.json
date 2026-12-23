@@ -70,6 +70,7 @@
     {
       "id": "linux-firewall-ufw-netfilter",
       "portal_slug": "firewall-linux-ufw-netfilter-seguridad-servidores",
+      "shared_guide": "vm-debian-ubuntu",
       "en": "en/infrastructure/linux-firewall-ufw-netfilter-server-security",
       "es": "es/infraestructura/firewall-linux-ufw-netfilter-seguridad-servidores"
     }

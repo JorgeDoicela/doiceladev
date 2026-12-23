@@ -23,9 +23,10 @@ gh api "repos/JorgeDoicela/jorge_doicela/contents/backend/src/doiceladev/corpus/
 ```
 
 * Verify that both `language: "en"` and `language: "es"` entries in `corpus/<module>.json` (note: the `cybersecurity` module maps to `corpus/security.json`) and matching drafts under `frontend/web/src/app/(doiceladev)/entities/<module>/drafts/` reflect the exact same corrected commands, flags, and config snippets.
-* **Bidirectional linking convention between portal and repo:**
-  * Portal English articles link to `https://github.com/JorgeDoicela/doiceladev/tree/main/en/<en-module>/<english-slug>` (or repo root `https://github.com/JorgeDoicela/doiceladev`).
-  * Portal Spanish articles link to `https://github.com/JorgeDoicela/doiceladev/tree/main/es/<es-module>/<portal-slug>` (or Spanish root `https://github.com/JorgeDoicela/doiceladev/blob/main/README.es.md`).
+* **Automatic portal linking via `i18n-manifest.json` (Single Source of Truth):**
+  * Do **not** hardcode GitHub lab URLs inside `jorge_doicela` Markdown drafts or `corpus/*.json`.
+  * The web portal (`shared/lib/companionRepo.ts` + `CompanionLabSidebarCard.tsx`) automatically fetches `https://raw.githubusercontent.com/JorgeDoicela/doiceladev/main/i18n-manifest.json` (revalidated hourly), matches `article.slug === pub.portal_slug`, and renders the localized sidebar card pointing to `en/<en-module>/<english-slug>` (or `README.md`) in English and `es/<es-module>/<portal-slug>` (or `README.es.md`) in Spanish across all 8 modules.
+  * Therefore, registering a new publication with its exact `portal_slug` in `i18n-manifest.json` and pushing to `main` is sufficient for the portal to link it automatically.
 
 ## 3. Validate
 

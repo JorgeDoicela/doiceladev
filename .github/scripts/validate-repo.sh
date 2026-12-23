@@ -195,12 +195,17 @@ for pub in manifest.get("publications", []):
         err(f"File mirror mismatch for '{pub['id']}': only_in_en={only_en}, only_in_es={only_es}")
         continue
 
-    # Cross-links, portal_slug reference, and structural parity on README.md
+    # Cross-links, portal_slug reference, shared_guide reference, and structural parity on README.md
     en_rd = os.path.join(en_p, "README.md")
     es_rd = os.path.join(es_p, "README.md")
     portal_slug = pub.get("portal_slug", "").strip()
     if not portal_slug:
         err(f"Missing or empty 'portal_slug' for publication '{pub['id']}' in i18n-manifest.json")
+    shared_guide_id = pub.get("shared_guide")
+    if shared_guide_id is not None:
+        valid_shared_ids = {g.get("id") for g in manifest.get("shared_guides", [])}
+        if shared_guide_id not in valid_shared_ids:
+            err(f"Unknown shared_guide '{shared_guide_id}' in publication '{pub['id']}' (i18n-manifest.json)")
     if os.path.isfile(en_rd) and os.path.isfile(es_rd):
         check_cross_link(en_rd, es_rd)
         check_cross_link(es_rd, en_rd)
