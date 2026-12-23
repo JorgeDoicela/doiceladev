@@ -71,6 +71,10 @@
       "id": "linux-firewall-ufw-netfilter",
       "portal_slug": "firewall-linux-ufw-netfilter-seguridad-servidores",
       "shared_guide": "vm-debian-ubuntu",
+      "summary": {
+        "en": "Commented UFW, Fail2Ban, sysctl, and Docker configs plus read-only diagnostic and Nmap audit scripts.",
+        "es": "Configuraciones comentadas de UFW, Fail2Ban, sysctl y Docker, más scripts de diagnóstico y auditoría Nmap."
+      },
       "en": "en/infrastructure/linux-firewall-ufw-netfilter-server-security",
       "es": "es/infraestructura/firewall-linux-ufw-netfilter-seguridad-servidores"
     }
