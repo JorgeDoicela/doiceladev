@@ -1,14 +1,14 @@
 > [English](../../en/infrastructure/README.md) | **Español**
 
-# Infraestructura & Cloud (`es/infraestructura/`)
+# Infraestructura y Cloud
 
-Archivos de configuración, scripts de diagnóstico y laboratorios prácticos correspondientes a la sección [Infraestructura & Cloud](https://doiceladev.jorgedoicela.com/infrastructure) de DoicelaDev.
+Archivos de configuración, scripts de diagnóstico y laboratorios prácticos correspondientes a la sección [Infraestructura y Cloud](https://doiceladev.jorgedoicela.com/infrastructure) de DoicelaDev.
 
 ---
 
-## Catálogo de Publicaciones
+## Catálogo de publicaciones
 
-### Seguridad & Bastionado (`hardening`)
+### Seguridad y hardening (`hardening`)
 
 | Publicación | Carpeta | Entorno | Etiquetas | Artículo Web |
 |---|---|---|---|---|
@@ -16,7 +16,7 @@ Archivos de configuración, scripts de diagnóstico y laboratorios prácticos co
 
 ---
 
-## Convención para Nuevas Publicaciones
+## Convención para nuevas publicaciones
 
 Cada nueva guía de Infraestructura se agrega en `es/infraestructura/<slug-en-espanol>/` con su espejo en inglés en `en/infrastructure/<slug-en-ingles>/`, registrados en [`i18n-manifest.json`](../../i18n-manifest.json):
 

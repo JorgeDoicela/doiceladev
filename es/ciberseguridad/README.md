@@ -1,6 +1,6 @@
 > [English](../../en/cybersecurity/README.md) | **Español**
 
-# Ciberseguridad (`es/ciberseguridad/`)
+# Ciberseguridad
 
 Material práctico, laboratorios y pruebas de concepto de la sección [Ciberseguridad](https://doiceladev.jorgedoicela.com/cybersecurity) de DoicelaDev.
 

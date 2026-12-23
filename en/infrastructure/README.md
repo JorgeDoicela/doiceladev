@@ -1,6 +1,6 @@
 > **English** | [Español](../../es/infraestructura/README.md)
 
-# Infrastructure & Cloud (`en/infrastructure/`)
+# Infrastructure & Cloud
 
 Configuration files, diagnostic scripts, and hands-on labs for the [Infrastructure & Cloud](https://doiceladev.jorgedoicela.com/infrastructure) section of DoicelaDev.
 

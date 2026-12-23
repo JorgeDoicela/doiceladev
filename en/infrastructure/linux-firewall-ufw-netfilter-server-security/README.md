@@ -206,7 +206,7 @@ sudo ./scripts/audit-nmap.sh <VM_IP>
 sudo ./scripts/audit-nmap.sh --anti-scan <VM_IP>
 ```
 
-### 10. Monitoring Drops & Daily Operations
+### 10. Monitoring Blocked Traffic & Daily Operations
 
 ```bash
 # Stream blocked packets in real time (use -F for literal match, not regex)

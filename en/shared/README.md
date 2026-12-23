@@ -1,6 +1,6 @@
 > **English** | [Español](../../es/compartido/README.md)
 
-# Shared Resources (`en/shared/`)
+# Shared Resources
 
 This folder holds base guides, lab environments, and cross-cutting utilities reused across multiple publications in the English tree.
 

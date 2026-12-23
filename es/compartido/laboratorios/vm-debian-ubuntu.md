@@ -1,18 +1,18 @@
 > [English](../../../en/shared/labs/vm-debian-ubuntu.md) | **Español**
 
-# Preparación de VM Limpia (Debian 12/13 y Ubuntu 24.04 LTS)
+# Preparación de VM limpia (Debian 12/13 y Ubuntu 24.04 LTS)
 
 Guía transversal para montar un entorno de prácticas reproducible y seguro antes de ejecutar cualquiera de los laboratorios de hardening del repositorio.
 
 ---
 
-## 1. Por qué usar una VM con Snapshot y no un Contenedor
+## 1. Por qué usar una VM con snapshot y no un contenedor
 
 Los contenedores Docker comparten el kernel del sistema anfitrión y no ejecutan de forma nativa `systemd`, `sysctl`, `ufw`/`nftables`, `sshd`, `fail2ban` ni `AppArmor` como un sistema operativo completo. Para practicar hardening de Linux de forma fiel se requiere una máquina virtual real (en VirtualBox, VMware Workstation, KVM/Libvirt o Proxmox) con acceso a consola directa en caso de bloqueo de red o SSH.
 
 ---
 
-## 2. Dimensionamiento Recomendado
+## 2. Dimensionamiento recomendado
 
 | Perfil de Práctica | vCPU | RAM | Disco | ISO Recomendada |
 |---|---|---|---|---|
@@ -25,7 +25,7 @@ Los contenedores Docker comparten el kernel del sistema anfitrión y no ejecutan
 
 ---
 
-## 3. Configuración Inicial Tras Instalar el Sistema
+## 3. Configuración inicial tras instalar el sistema
 
 Conéctate a la VM (consola o SSH) y ejecuta una sola vez la preparación mínima antes de tomar el snapshot base:
 
@@ -51,7 +51,7 @@ Cierra sesión y vuelve a entrar para que el grupo `sudo` surta efecto.
 
 ---
 
-## 4. Crear el Snapshot Base (`00-clean-baseline`)
+## 4. Crear el snapshot base (`00-clean-baseline`)
 
 Antes de modificar cualquier archivo de seguridad (`ufw`, `sshd_config`, `sysctl`, `fail2ban`, `pam`):
 
@@ -61,7 +61,7 @@ Antes de modificar cualquier archivo de seguridad (`ufw`, `sshd_config`, `sysctl
 
 ---
 
-## 5. Clonar el Repositorio dentro de la VM
+## 5. Clonar el repositorio dentro de la VM
 
 ```bash
 git clone https://github.com/JorgeDoicela/doiceladev.git

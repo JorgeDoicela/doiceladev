@@ -1,6 +1,6 @@
 > [English](../../en/news/README.md) | **Español**
 
-# Noticias (`es/noticias/`)
+# Noticias
 
 Referencias técnicas y demostraciones complementarias de la sección [Noticias](https://doiceladev.jorgedoicela.com/news) de DoicelaDev.
 

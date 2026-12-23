@@ -1,6 +1,6 @@
 > **English** | [Español](../../es/blog/README.md)
 
-# Blog (`en/blog/`)
+# Blog
 
 Technical notes, examples, and companion resources for the [Blog](https://doiceladev.jorgedoicela.com/blog) section of DoicelaDev.
 

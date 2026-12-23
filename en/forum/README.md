@@ -1,6 +1,6 @@
 > **English** | [Español](../../es/foro/README.md)
 
-# Forum (`en/forum/`)
+# Forum
 
 Reproducible examples and shared resources for discussions in the [Forum](https://doiceladev.jorgedoicela.com/forum) section of DoicelaDev.
 

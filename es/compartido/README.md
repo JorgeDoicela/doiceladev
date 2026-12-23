@@ -1,14 +1,14 @@
 > [English](../../en/shared/README.md) | **Español**
 
-# Recursos Compartidos (`es/compartido/`)
+# Recursos compartidos
 
 Esta carpeta agrupa guías base, entornos de laboratorio y utilidades transversales que se reutilizan en múltiples publicaciones del árbol en español.
 
 ---
 
-## Catálogo Actual
+## Catálogo actual
 
-### Entornos de Laboratorio (`laboratorios/`)
+### Entornos de laboratorio (`laboratorios/`)
 
 | Recurso | Archivo | Propósito |
 |---|---|---|
@@ -16,7 +16,7 @@ Esta carpeta agrupa guías base, entornos de laboratorio y utilidades transversa
 
 ---
 
-## Convención de Subcarpetas
+## Convención de subcarpetas
 
 Las subcarpetas se crean únicamente bajo demanda cuando exista contenido real:
 

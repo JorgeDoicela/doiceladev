@@ -1,6 +1,6 @@
 > **English** | [Español](../../es/ciberseguridad/README.md)
 
-# Cybersecurity (`en/cybersecurity/`)
+# Cybersecurity
 
 Hands-on labs, defensive tooling, and proof-of-concept demos for the [Cybersecurity](https://doiceladev.jorgedoicela.com/cybersecurity) section of DoicelaDev.
 

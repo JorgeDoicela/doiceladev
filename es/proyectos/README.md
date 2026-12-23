@@ -1,6 +1,6 @@
 > [English](../../en/projects/README.md) | **Español**
 
-# Proyectos (`es/proyectos/`)
+# Proyectos
 
 Material técnico, configuraciones y recursos complementarios de la sección [Proyectos](https://doiceladev.jorgedoicela.com/projects) de DoicelaDev.
 

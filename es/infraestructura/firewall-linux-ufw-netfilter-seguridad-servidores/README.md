@@ -5,13 +5,13 @@
 Material práctico acompañante de la guía publicada en DoicelaDev:
 
 * **Artículo completo:** [Firewall en Linux: De Netfilter y UFW a la Seguridad Perimetral de Servidores](https://doiceladev.jorgedoicela.com/infrastructure/firewall-linux-ufw-netfilter-seguridad-servidores)
-* **Categoría:** Seguridad & Bastionado (`hardening`)
+* **Categoría:** Seguridad y hardening (`hardening`)
 * **Entorno probado:** Debian 12/13 (Bookworm/Trixie) y Ubuntu 24.04 LTS ([cómo preparar la VM de prácticas](../../compartido/laboratorios/vm-debian-ubuntu.md))
 * **Etiquetas:** `firewall`, `linux`, `ufw`, `netfilter`, `security`, `hardening`, `sysadmin`, `debian`, `ubuntu`, `docker`, `fail2ban`, `nmap`, `ipv6`
 
 ---
 
-## Contenido de esta Carpeta
+## Contenido de esta carpeta
 
 ```text
 firewall-linux-ufw-netfilter-seguridad-servidores/
@@ -33,7 +33,7 @@ firewall-linux-ufw-netfilter-seguridad-servidores/
 
 ---
 
-## Práctica Manual Paso a Paso
+## Práctica paso a paso
 
 ### 1. Diagnóstico inicial ("Antes")
 
@@ -118,7 +118,7 @@ sudo ufw app info CustomBackend
 # sudo ufw allow 'CustomBackend'
 ```
 
-### 5. Laboratorio Docker vs. UFW (Bypass y Mitigaciones)
+### 5. Laboratorio Docker vs. UFW (bypass y mitigaciones)
 
 **Demostración del problema (solo en VM de laboratorio):**
 
@@ -206,7 +206,7 @@ sudo ./scripts/audit-nmap.sh <IP_DE_LA_VM>
 sudo ./scripts/audit-nmap.sh --anti-scan <IP_DE_LA_VM>
 ```
 
-### 10. Monitoreo de bloqueos y comandos diarios
+### 10. Monitoreo de tráfico bloqueado y operación diaria
 
 ```bash
 # Ver paquetes bloqueados en tiempo real (usar -F para búsqueda literal, no regex)

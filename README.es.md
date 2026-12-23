@@ -1,6 +1,6 @@
 > [English](README.md) | **Español**
 
-# DoicelaDev — Material Práctico, Configuraciones y Scripts
+# DoicelaDev — Laboratorios, configuraciones y scripts
 
 Repositorio complementario de [DoicelaDev](https://doiceladev.jorgedoicela.com) por Jorge Doicela.
 
@@ -8,7 +8,7 @@ Todas las guías, comentarios en archivos de configuración, laboratorios Docker
 
 ---
 
-## Laboratorio Destacado
+## Laboratorio destacado
 
 * [Firewall en Linux: De Netfilter y UFW a la Seguridad Perimetral de Servidores](es/infraestructura/firewall-linux-ufw-netfilter-seguridad-servidores/README.md)
 
@@ -30,7 +30,7 @@ es/<modulo>/<slug-en-espanol>/
 
 | Módulo | Carpeta | Portal Web | Estado |
 |---|---|---|---|
-| Infraestructura & Cloud | [`es/infraestructura/`](es/infraestructura/README.md) | [doiceladev.jorgedoicela.com/infrastructure](https://doiceladev.jorgedoicela.com/infrastructure) | Activo |
+| Infraestructura y Cloud | [`es/infraestructura/`](es/infraestructura/README.md) | [doiceladev.jorgedoicela.com/infrastructure](https://doiceladev.jorgedoicela.com/infrastructure) | Activo |
 | Ciberseguridad | [`es/ciberseguridad/`](es/ciberseguridad/README.md) | [doiceladev.jorgedoicela.com/cybersecurity](https://doiceladev.jorgedoicela.com/cybersecurity) | En preparación |
 | Tutoriales | [`es/tutoriales/`](es/tutoriales/README.md) | [doiceladev.jorgedoicela.com/tutorials](https://doiceladev.jorgedoicela.com/tutorials) | En preparación |
 | Inteligencia Artificial | [`es/ia/`](es/ia/README.md) | [doiceladev.jorgedoicela.com/ai](https://doiceladev.jorgedoicela.com/ai) | En preparación |
@@ -41,7 +41,7 @@ es/<modulo>/<slug-en-espanol>/
 
 ---
 
-## Recomendación de Uso en Laboratorios
+## Recomendaciones de uso en laboratorios
 
 Todos los scripts y configuraciones de hardening están pensados para ejecutarse **a mano paso a paso** en máquinas virtuales limpias (Debian 12/13 o Ubuntu 24.04 LTS) con snapshots previos antes de aplicarlos en servidores en producción.
 
